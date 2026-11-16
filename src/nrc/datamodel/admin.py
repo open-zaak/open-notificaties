@@ -197,8 +197,6 @@ class AbonnementAdmin(admin.ModelAdmin):
             return callback_statuses.get(str((obj.callback_url, obj.auth)), None)
         return None
 
-    get_callback_url_reachable.boolean = True
-
     @admin.display(description=_("kanalen"))
     def get_kanalen_display(self, obj):
         return ", ".join([k.naam for k in obj.kanalen])
