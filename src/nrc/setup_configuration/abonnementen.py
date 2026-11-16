@@ -31,7 +31,7 @@ class AbonnementConfigurationStep(BaseConfigurationStep[AbonnementConfigurationM
     namespace = "notifications_abonnementen_config"
     enable_setting = "notifications_abonnementen_config_enable"
 
-    def execute(self, model: AbonnementConfigurationModel):
+    def execute(self, model: AbonnementConfigurationModel) -> None:
         if len(model.items) == 0:
             raise ConfigurationRunFailed("You must configure at least one Abonnement")
 
