@@ -81,6 +81,7 @@ def deliver_message(sub: Abonnement, msg: SendNotificationTaskKwargs, **kwargs) 
         subscription_callback=sub.callback_url,
     )
 
+    response_init_kwargs: dict[str, object] = {}
     try:
         service = service_from_abonnement(sub)
         client = build_client(service)
@@ -154,6 +155,7 @@ def deliver_cloudevent(sub: Abonnement, cloudevent: CloudEventKwargs, **kwargs) 
     cloudevent_attempt_count = kwargs.get("attempt", 1)
     bind_contextvars(subscription_pk=sub.id, subscription_callback=sub.callback_url)
 
+    response_init_kwargs: dict[str, object] = {}
     try:
         service = service_from_abonnement(sub)
         client = build_client(service)
@@ -399,7 +401,7 @@ def execute_notifications() -> None:
             continue
         else:
             tasks.append(
-                send_to_sub.s(scheduled_notif.id, _get_task_kwargs(scheduled_notif))
+                send_to_sub.s(scheduled_notif.id, _get_task_kwargs(scheduled_notif))  # pyright: ignore[reportFunctionMemberAccess]
             )
 
     if tasks:

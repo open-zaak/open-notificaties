@@ -5,7 +5,7 @@ from django.utils.translation import gettext_lazy as _
 class BaseFilter(admin.SimpleListFilter):
     title = None
     parameter_name = None
-    field_name = None
+    field_name: str = ""
 
     def lookups(self, request, model_admin):
         qs = model_admin.get_queryset(request)
