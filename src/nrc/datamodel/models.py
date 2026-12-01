@@ -1,5 +1,4 @@
 import uuid as _uuid
-from collections.abc import Mapping
 from datetime import datetime
 from typing import TYPE_CHECKING
 
@@ -186,15 +185,15 @@ class FilterGroup(models.Model):
         Kanaal, on_delete=models.CASCADE, related_name="filter_groups"
     )
 
+    if TYPE_CHECKING:
+        filters: QuerySet["Filter"]
+
     class Meta:
         verbose_name = _("filter")
         verbose_name_plural = _("filters")
 
-    if TYPE_CHECKING:
-        filters: RelatedManager["Filter"]
-
-    def match_pattern(self, msg_filters: Mapping[str, object] | str) -> bool:
-        return match_pattern(self.filters, msg_filters)  # pyright: ignore[reportArgumentType]
+    def match_pattern(self, msg_filters: dict[str, str]) -> bool:
+        return match_pattern(self.filters, msg_filters)
 
 
 class Filter(models.Model):
@@ -340,13 +339,13 @@ class CloudEventFilterGroup(models.Model):
     )
 
     if TYPE_CHECKING:
-        filters: RelatedManager["CloudEventFilter"]
+        filters: QuerySet["CloudEventFilter"]
 
     def __str__(self) -> str:
         return self.type_substring
 
-    def match_pattern(self, msg_filters: Mapping[str, object] | str) -> bool:
-        return match_pattern(self.filters, msg_filters)  # pyright: ignore[reportArgumentType]
+    def match_pattern(self, msg_filters: dict[str, str] | str) -> bool:
+        return match_pattern(self.filters, msg_filters)
 
 
 class CloudEventFilter(models.Model):
@@ -451,7 +450,7 @@ class ScheduledNotification(models.Model):
 
 
 def match_pattern(
-    filters: QuerySet[Filter | CloudEventFilter], msg_filters: dict[str, str]
+    filters: QuerySet[Filter | CloudEventFilter], msg_filters: dict[str, str] | str
 ) -> bool:
     abon_filters = {abon_filter.key: abon_filter.value for abon_filter in filters.all()}
     # to ignore case during matching let's camelize abon filter keys

@@ -5,11 +5,11 @@ from django.utils.translation import gettext_lazy as _
 class BaseFilter(admin.SimpleListFilter):
     title = None
     parameter_name = None
-    field_name = None
+    field_name: str = ""
 
     def lookups(self, request, model_admin):
         qs = model_admin.get_queryset(request)
-        choices = qs.values_list(self.field_name, flat=True).distinct()  # pyright: ignore[reportArgumentType]
+        choices = qs.values_list(self.field_name, flat=True).distinct()
         return (
             (
                 choice,
@@ -22,7 +22,7 @@ class BaseFilter(admin.SimpleListFilter):
         if not self.value():
             return queryset
 
-        return queryset.filter(**{self.field_name: self.value()})  # pyright: ignore[reportCallIssue]
+        return queryset.filter(**{self.field_name: self.value()})
 
 
 class ActionFilter(BaseFilter):

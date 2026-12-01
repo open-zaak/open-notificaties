@@ -1,4 +1,5 @@
 import uuid
+from typing import Mapping
 
 from django.conf import settings
 from django.core.exceptions import ObjectDoesNotExist
@@ -49,7 +50,9 @@ class FiltersField(fields.DictField):
         qs = value.all()
         return dict(qs.values_list("key", "value"))
 
-    def to_internal_value(self, data):  # pyright: ignore[reportIncompatibleMethodOverride]
+    def to_internal_value(  # pyright: ignore[reportIncompatibleMethodOverride]
+        self, data: Mapping[str, str]
+    ) -> list[Filter | CloudEventFilter]:
         return [self.Meta.model(key=k, value=v) for k, v in data.items()]
 
     class Meta:

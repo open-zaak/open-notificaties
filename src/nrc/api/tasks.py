@@ -81,6 +81,7 @@ def deliver_message(sub: Abonnement, msg: SendNotificationTaskKwargs, **kwargs) 
         subscription_callback=sub.callback_url,
     )
 
+    response_init_kwargs: dict[str, object] = {}
     try:
         service = service_from_abonnement(sub)
         client = build_client(service)
@@ -135,7 +136,7 @@ def deliver_message(sub: Abonnement, msg: SendNotificationTaskKwargs, **kwargs) 
                 notificatie_id=notificatie_id,
                 abonnement=sub,
                 attempt=notification_attempt_count,
-                **response_init_kwargs,  # pyright: ignore[reportPossiblyUnboundVariable]
+                **response_init_kwargs,
             )
 
 
@@ -154,6 +155,7 @@ def deliver_cloudevent(sub: Abonnement, cloudevent: CloudEventKwargs, **kwargs) 
     cloudevent_attempt_count = kwargs.get("attempt", 1)
     bind_contextvars(subscription_pk=sub.id, subscription_callback=sub.callback_url)
 
+    response_init_kwargs: dict[str, object] = {}
     try:
         service = service_from_abonnement(sub)
         client = build_client(service)
@@ -208,14 +210,14 @@ def deliver_cloudevent(sub: Abonnement, cloudevent: CloudEventKwargs, **kwargs) 
                 cloudevent=CloudEvent.objects.get(id=cloudevent_id),
                 abonnement=sub,
                 attempt=cloudevent_attempt_count,
-                **response_init_kwargs,  # pyright: ignore[reportPossiblyUnboundVariable]
+                **response_init_kwargs,
             )
         elif notificatie_id:
             NotificatieResponse.objects.create(
                 notificatie_id=notificatie_id,
                 abonnement=sub,
                 attempt=cloudevent_attempt_count,
-                **response_init_kwargs,  # pyright: ignore[reportPossiblyUnboundVariable]
+                **response_init_kwargs,
             )
 
 
