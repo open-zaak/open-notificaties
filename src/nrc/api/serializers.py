@@ -315,7 +315,7 @@ class MessageSerializer(NotificatieSerializer):
                     notificatie=notificatie,
                     sub=sub,
                 )
-                for sub in subs
+                for sub in sorted(subs, key=lambda sub: sub.pk)
             ]
         )
 
