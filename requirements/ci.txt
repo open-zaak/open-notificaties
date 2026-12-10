@@ -74,7 +74,7 @@ celery==5.5.3
     #   -r requirements/base.txt
     #   flower
     #   notifications-api-common
-certifi==2026.10.23
+certifi==2026.11.20
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
@@ -249,11 +249,12 @@ django-ordered-model==3.7.4
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   django-admin-index
-django-otp==1.5.1
+django-otp==1.8.0
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   django-two-factor-auth
+    #   maykin-2fa
 django-phonenumber-field==7.3.0
     # via
     #   -c requirements/base.txt
@@ -319,7 +320,7 @@ django-stubs-ext==6.1.2
     #   -r requirements/base.txt
 django-test-migrations==1.5.0
     # via -r requirements/test-tools.in
-django-two-factor-auth==1.16.0
+django-two-factor-auth==1.18.1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
@@ -356,7 +357,7 @@ djangorestframework-inclusions==1.2.0
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
-dnspython==2.9.1
+dnspython==2.9.2
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
@@ -486,12 +487,12 @@ markdown-it-py==4.2.0
     #   rich
 markupsafe==2.1.5
     # via jinja2
-maykin-2fa==1.0.1
+maykin-2fa==3.0.0
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   open-api-framework
-maykin-common==0.22.0
+maykin-common==0.23.0
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
@@ -516,7 +517,7 @@ notifications-api-common==0.13.2
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   commonground-api-common
-oauthlib==4.0.0
+oauthlib==4.0.1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
@@ -525,7 +526,7 @@ open-api-framework==0.16.0
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
-opentelemetry-api==1.45.2
+opentelemetry-api==1.46.1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
@@ -542,38 +543,38 @@ opentelemetry-api==1.45.2
     #   opentelemetry-instrumentation-wsgi
     #   opentelemetry-sdk
     #   opentelemetry-semantic-conventions
-opentelemetry-exporter-http-transport==0.66b2
+opentelemetry-exporter-http-transport==0.67b1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-exporter-otlp==1.45.2
+opentelemetry-exporter-otlp==1.46.1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
-opentelemetry-exporter-otlp-common==0.66b2
+opentelemetry-exporter-otlp-common==0.67b1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-exporter-otlp-proto-common==1.45.2
+opentelemetry-exporter-otlp-proto-common==1.46.1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-exporter-otlp-proto-grpc==1.45.2
+opentelemetry-exporter-otlp-proto-grpc==1.46.1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   opentelemetry-exporter-otlp
-opentelemetry-exporter-otlp-proto-http==1.45.2
+opentelemetry-exporter-otlp-proto-http==1.46.1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   opentelemetry-exporter-otlp
-opentelemetry-instrumentation==0.66b2
+opentelemetry-instrumentation==0.67b1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
@@ -584,48 +585,48 @@ opentelemetry-instrumentation==0.66b2
     #   opentelemetry-instrumentation-redis
     #   opentelemetry-instrumentation-requests
     #   opentelemetry-instrumentation-wsgi
-opentelemetry-instrumentation-celery==0.66b2
+opentelemetry-instrumentation-celery==0.67b1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
-opentelemetry-instrumentation-dbapi==0.66b2
+opentelemetry-instrumentation-dbapi==0.67b1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   opentelemetry-instrumentation-psycopg
-opentelemetry-instrumentation-django==0.66b2
+opentelemetry-instrumentation-django==0.67b1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
-opentelemetry-instrumentation-psycopg==0.66b2
+opentelemetry-instrumentation-psycopg==0.67b1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
-opentelemetry-instrumentation-redis==0.66b2
+opentelemetry-instrumentation-redis==0.67b1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
-opentelemetry-instrumentation-requests==0.66b2
+opentelemetry-instrumentation-requests==0.67b1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
-opentelemetry-instrumentation-wsgi==0.66b2
+opentelemetry-instrumentation-wsgi==0.67b1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   opentelemetry-instrumentation-django
-opentelemetry-proto==1.45.2
+opentelemetry-proto==1.46.1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   opentelemetry-exporter-otlp-proto-common
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-resource-detector-containerid==0.59b0
+opentelemetry-resource-detector-containerid==0.67b1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
-opentelemetry-sdk==1.45.2
+opentelemetry-sdk==1.46.1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
@@ -633,7 +634,7 @@ opentelemetry-sdk==1.45.2
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
     #   opentelemetry-resource-detector-containerid
-opentelemetry-semantic-conventions==0.66b2
+opentelemetry-semantic-conventions==0.67b1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
@@ -645,7 +646,7 @@ opentelemetry-semantic-conventions==0.66b2
     #   opentelemetry-instrumentation-requests
     #   opentelemetry-instrumentation-wsgi
     #   opentelemetry-sdk
-opentelemetry-util-http==0.66b2
+opentelemetry-util-http==0.67b1
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
@@ -662,18 +663,13 @@ oyaml==1.0
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   commonground-api-common
-packaging==25.0
+packaging==26.4
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   django-csp
     #   opentelemetry-instrumentation
     #   sphinx
-phonenumberslite==8.13.43
-    # via
-    #   -c requirements/base.txt
-    #   -r requirements/base.txt
-    #   django-two-factor-auth
 prometheus-client==0.22.1
     # via
     #   -c requirements/base.txt
@@ -690,12 +686,12 @@ protobuf==6.33.5
     #   -r requirements/base.txt
     #   googleapis-common-protos
     #   opentelemetry-proto
-psycopg==3.2.9
+psycopg==3.3.10
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   open-api-framework
-psycopg-binary==3.2.9
+psycopg-binary==3.3.10
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
@@ -847,7 +843,7 @@ ruamel-yaml==0.18.10
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   django-setup-configuration
-ruamel-yaml-clib==0.2.12
+ruamel-yaml-clib==0.2.15
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
@@ -883,7 +879,7 @@ six==1.16.0
     #   python-dateutil
 snowballstemmer==2.2.0
     # via sphinx
-soupsieve==2.10
+soupsieve==4.1.4
     # via beautifulsoup4
 sphinx==9.1.0
     # via
@@ -924,7 +920,7 @@ structlog==25.4.0
     #   notifications-api-common
 tblib==1.7.0
     # via -r requirements/test-tools.in
-tornado==6.6
+tornado==6.6.2
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt

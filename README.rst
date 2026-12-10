@@ -6,7 +6,7 @@ Open Notificaties
     :height: 100px
     :alt: Open Notificaties
 
-:Version: 1.17.0
+:Version: 1.18.0
 :Source: https://github.com/open-zaak/open-notificaties
 :Keywords: zaken, zaakgericht werken, GEMMA, notificaties
 :PythonVersion: 3.12

@@ -2,14 +2,47 @@
 Changes
 =======
 
-1.18.0 (Unreleased)
+1.18.0 (2026-12-11)
 ===================
+
+**New features**
+
+* [:open-notificaties:`435`] Upgrade Notificaties API version to 1.1.0
+* [:open-notificaties:`435`] Release the ``Kanaal`` update endpoints (``PUT``/``PATCH``) as stable
+  (no longer experimental) 
+* [:open-notificaties:`435`] Remove the maximum length of ``Abonnement.callbackUrl`` and ``Abonnement.auth``
 
 **Project maintenance**
 
 * [:open-api-framework:`236`] Upgrade postgres support in CI
-    * Drop support for postgres 14 (EOL)
-    * Add support for postgres 18
+
+  * Drop support for postgres 14 (EOL)
+  * Add support for postgres 18
+
+* [:open-api-framework:`244`] Fix Docker Hub description CI job
+* [:commonground-api-common:`190`] Remove ``LIST_SERIALIZER_ERRORS_AS_DICT`` workaround
+* [:open-notificaties:`400`] Add type-checking to the project
+
+* Upgrade python deps to fix security warnings
+
+  * ``certifi`` to 2026.11.20
+  * ``maykin-2fa`` to 3.0.0
+  * ``maykin-common`` to 0.23.0
+  * ``bracex`` to 3.2.4
+  * ``notifications-api-common`` to 0.13.2
+  * ``platformdirs`` to 4.14.10
+  * ``opentelemetry-*`` to 1.46.1 / 0.67b1
+  * ``psycopg`` to 3.3.10
+  * ``tornado`` to 6.6.2
+  * ``filelock`` to 4.4.2
+  * ``oauthlib`` to 4.0.1
+  * ``packaging`` to 26.4  
+  * ``virtualenv`` to 21.17.1
+  * ``soupsieve`` to 4.1.4
+  * ``dnspython`` to 2.9.2
+  * ``wcmatch`` to 13.0
+
+* Upgrade NPM packages to fix security warnings
 
 1.17.0 (2026-10-02)
 ===================
