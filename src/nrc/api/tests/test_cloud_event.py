@@ -659,3 +659,161 @@ class CloudEventTests(JWTAuthMixin, APITestCase):
                 )
                 self.assertEqual(CloudEvent.objects.get(id=id).data, None)
                 self.assertEqual(m.last_request.json(), omitted_data_event)
+
+    def test_cloudevent_filters_with_no_data_matched(self):
+        cases = [
+            (
+                "object data with non-matching value",
+                {"zaak": "openbaar"},
+                {"zaak": "geheim"},
+            ),
+            (
+                "one of multiple filters does not match",
+                {"zaak": "openbaar", "status": "open"},
+                {"zaak": "openbaar", "status": "gesloten"},
+            ),
+            (
+                "snake_case filter key with non-matching camelCase value",
+                {"zaak_type": "abc"},
+                {"zaakType": "xyz"},
+            ),
+            (
+                "has filter with int data",
+                {"vertrouwelijkheidsaanduiding": "openbaar"},
+                {"vertrouwelijkheidsaanduiding": 5},
+            ),
+            (
+                "has filter with empty data",
+                {"vertrouwelijkheidsaanduiding": "openbaar"},
+                {"vertrouwelijkheidsaanduiding": None},
+            ),
+        ]
+
+        subscription = AbonnementFactory.create(
+            callback_url="https://example.local/callback",
+            send_cloudevents=True,
+        )
+        filter_group = CloudEventFilterGroupFactory.create(
+            type_substring="nl.overheid.zaken",
+            abonnement=subscription,
+        )
+
+        for description, filter_keys, data in cases:
+            with self.subTest(description):
+                # Reuse one subscription so only this case's filter_keys affect delivery
+                filter_group.filters.all().delete()
+
+                if filter_keys:
+                    for key, value in filter_keys.items():
+                        CloudEventFilterFactory.create(
+                            cloud_event_filter_group=filter_group,
+                            key=key,
+                            value=value,
+                        )
+
+                event = {
+                    "specversion": "1.0",
+                    "type": "nl.overheid.zaken.zaak.created",
+                    "source": "oz",
+                    "id": str(uuid4()),
+                    "data": data,
+                }
+
+                with requests_mock.mock() as mock:
+                    callback = mock.post(subscription.callback_url, status_code=204)
+                    response = self.client.post(
+                        self.cloudevent_url,
+                        event,
+                        headers={"content-type": "application/cloudevents+json"},
+                    )
+                    self.assertEqual(
+                        response.status_code, status.HTTP_201_CREATED, response.data
+                    )
+                    execute_notifications.run()
+
+                    self.assertEqual(callback.call_count, 0)
+
+    def test_cloudevent_filters_with_valid_data(self):
+        cases = [
+            (
+                "string data containing filter key",
+                {"zaak": "openbaar"},
+                "some zaak data",
+            ),
+            (
+                "list data",
+                {"zaak": "openbaar"},
+                ["zaak", "openbaar"],
+            ),
+            (
+                "object data with matching value",
+                {"zaak": "openbaar"},
+                {"zaak": "openbaar"},
+            ),
+            (
+                "object data without filter key",
+                {"zaak": "openbaar"},
+                {"other": "geheim"},
+            ),
+            ("wildcard filter value", {"zaak": "*"}, {"zaak": "geheim"}),
+            (
+                "all filters match",
+                {"zaak": "openbaar", "status": "open"},
+                {"zaak": "openbaar", "status": "open"},
+            ),
+            (
+                "snake_case filter key matches camelCase data key",
+                {"zaak_type": "abc"},
+                {"zaakType": "abc"},
+            ),
+            (
+                "filter but empty data",
+                {"vertrouwelijkheidsaanduiding": "openbaar"},
+                {},
+            ),
+            ("filter and data are both none", None, None),
+        ]
+
+        subscription = AbonnementFactory.create(
+            callback_url="https://example.local/callback",
+            send_cloudevents=True,
+        )
+        filter_group = CloudEventFilterGroupFactory.create(
+            type_substring="nl.overheid.zaken",
+            abonnement=subscription,
+        )
+
+        for description, filter_keys, data in cases:
+            with self.subTest(description):
+                # Reuse one subscription so only this case's filter_keys affect delivery
+                filter_group.filters.all().delete()
+                if filter_keys:
+                    for key, value in filter_keys.items():
+                        CloudEventFilterFactory.create(
+                            cloud_event_filter_group=filter_group,
+                            key=key,
+                            value=value,
+                        )
+
+                event = {
+                    "specversion": "1.0",
+                    "type": "nl.overheid.zaken.zaak.created",
+                    "source": "oz",
+                    "id": str(uuid4()),
+                    "data": data,
+                }
+
+                with requests_mock.mock() as mock:
+                    callback = mock.post(subscription.callback_url, status_code=204)
+                    response = self.client.post(
+                        self.cloudevent_url,
+                        event,
+                        headers={"content-type": "application/cloudevents+json"},
+                    )
+                    self.assertEqual(
+                        response.status_code, status.HTTP_201_CREATED, response.data
+                    )
+                    execute_notifications.run()
+
+                    self.assertEqual(callback.call_count, 1)
+                    self.assertEqual(callback.last_request.json(), event)

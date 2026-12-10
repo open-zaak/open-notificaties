@@ -7,6 +7,7 @@ from notifications_api_common.contrib.setup_configuration.models import (
 )
 from pydantic import UUID4, Field
 from vng_api_common.authorizations.models import AuthorizationsConfig
+from zgw_consumers.constants import AuthTypes
 
 from nrc.datamodel.models import Abonnement, Kanaal
 
@@ -15,6 +16,7 @@ class AuthorizationsConfigModel(ConfigurationModel):
     authorizations_api_service_identifier: str = DjangoModelRef(
         AuthorizationsConfig,
         "authorizations_api_service",
+        default=...,  # field required, no default value
         description=(
             "The identifier of the Autorisaties API service "
             "(which could be defined in the previous `ServiceConfigurationStep`)"
@@ -22,30 +24,24 @@ class AuthorizationsConfigModel(ConfigurationModel):
         examples=["autorisaties-api"],
     )
 
-    class Meta:
-        extra_kwargs = {"authorizations_api_service_identifier": {"required": True}}
-
 
 class KanaalConfigurationItem(ConfigurationModel):
+    naam: str = DjangoModelRef(
+        Kanaal,
+        "naam",
+        examples=["zaken"],
+    )
+    documentatie_link: str = DjangoModelRef(
+        Kanaal,
+        "documentatie_link",
+        examples=["https://openzaak.local/ref/kanalen/#zaken"],
+    )
+
     filters: list[str] = DjangoModelRef(
         Kanaal,
         "filters",
         examples=[["bronorganisatie", "zaaktype", "vertrouwelijkheidaanduiding"]],
     )
-
-    class Meta:
-        django_model_refs = {
-            Kanaal: [
-                "naam",
-                "documentatie_link",
-            ]
-        }
-        extra_kwargs = {
-            "naam": {"examples": ["zaken"]},
-            "documentatie_link": {
-                "examples": ["https://openzaak.local/ref/kanalen/#zaken"]
-            },
-        }
 
 
 class KanaalConfigurationModel(ConfigurationModel):
@@ -83,13 +79,11 @@ class CloudEventFilterConfigurationModel(ConfigurationModel):
 
 class AbonnementConfigurationItem(ConfigurationModel):
     uuid: UUID4 = Field(description="The UUID for this Abonnement.")
-    kanalen: Optional[list[KanalenFilterConfigurationModel]] = Field(
+    kanalen: list[KanalenFilterConfigurationModel] = Field(
         default=[], description="A list of channels which are subscribed to"
     )
     # XXX: deprecate list of strings option in next major version
-    cloudevent_filters: Optional[
-        list[CloudEventFilterConfigurationModel] | list[str]
-    ] = Field(
+    cloudevent_filters: list[CloudEventFilterConfigurationModel] | list[str] = Field(
         default=[],
         description=(
             "A list of cloudevent filters that the subscription will watch for. "
@@ -97,29 +91,44 @@ class AbonnementConfigurationItem(ConfigurationModel):
             "type substrings with additional filters."
         ),
     )
-    auth_client_id = DjangoModelRef(Abonnement, "client_id", examples=["client-id"])
+    auth_client_id: str = DjangoModelRef(
+        Abonnement, "client_id", examples=["client-id"]
+    )
 
-    class Meta:
-        django_model_refs = {
-            Abonnement: [
-                "callback_url",
-                "auth_type",
-                "auth",
-                "secret",
-                "oauth2_token_url",
-                "oauth2_scope",
-                "send_cloudevents",
-            ]
-        }
-        extra_kwargs = {
-            "callback_url": {"examples": ["https://example.com/api/webhook/"]},
-            "auth_type": {"examples": ["api_key"]},
-            "auth": {"examples": ["Token po4T8YpTZmeKXVWJAQCZ"]},
-            "auth_client_id": {"examples": ["client-id"]},
-            "secret": {"examples": ["my-secret"]},
-            "oauth2_token_url": {"examples": ["https://auth.example.com/token"]},
-            "oauth2_scope": {"examples": ["read write"]},
-        }
+    callback_url: str = DjangoModelRef(
+        Abonnement,
+        "callback_url",
+        examples=["https://example.com/api/webhook/"],
+    )
+    auth_type: AuthTypes = DjangoModelRef(
+        Abonnement,
+        "auth_type",
+        examples=["api_key"],
+    )
+    auth: str = DjangoModelRef(
+        Abonnement,
+        "auth",
+        examples=["Token po4T8YpTZmeKXVWJAQCZ"],
+    )
+    secret: str = DjangoModelRef(
+        Abonnement,
+        "secret",
+        examples=["my-secret"],
+    )
+    oauth2_token_url: str = DjangoModelRef(
+        Abonnement,
+        "oauth2_token_url",
+        examples=["https://auth.example.com/token"],
+    )
+    oauth2_scope: str = DjangoModelRef(
+        Abonnement,
+        "oauth2_scope",
+        examples=["read write"],
+    )
+    send_cloudevents: bool = DjangoModelRef(
+        Abonnement,
+        "send_cloudevents",
+    )
 
 
 class AbonnementConfigurationModel(ConfigurationModel):
@@ -127,7 +136,7 @@ class AbonnementConfigurationModel(ConfigurationModel):
 
 
 class NotificationConfigurationModel(_NotificationConfigurationModel):
-    notifications_api_service_identifier: Optional[str] = Field(
+    notifications_api_service_identifier: Optional[str] = Field(  # pyright: ignore[reportIncompatibleVariableOverride]
         default=None, examples=["notificaties-api"]
     )
 

@@ -1,11 +1,13 @@
 from datetime import datetime
 from typing import Any, NotRequired, TypedDict  # noqa: TID251
 
+from typing_extensions import ReadOnly
+
 from nrc.datamodel.models import Notificatie
 
 
 class _BaseNotificationMessage(TypedDict):
-    aanmaakdatum: datetime | str
+    aanmaakdatum: ReadOnly[datetime | str]
     source: NotRequired[str | None]
     actie: str
     hoofdObject: str
