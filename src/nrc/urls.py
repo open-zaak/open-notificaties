@@ -79,7 +79,7 @@ urlpatterns = [
     path("oidc/", include("mozilla_django_oidc.urls")),
     path(
         "view-config/",
-        ViewConfigView.as_view(template_name="view_config.html"),
+        admin.site.admin_view(ViewConfigView.as_view(template_name="view_config.html")),
         name="view-config",
     ),
 ]
